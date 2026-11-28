@@ -2,7 +2,7 @@
 
 # Breadboard-PSU
 
-**Dual-Rail USB-C PD Breadboard Power Supply (3.3 V – 20 V, up to 3 A)**
+**Dual-Rail USB-C PD Breadboard Power Supply (3.3 V to 20 V, up to 3 A)**
 
 [![Status](https://img.shields.io/badge/Status-Under%20Development%20%26%20Testing-orange?style=flat-square)](#)
 [![Copper Weight](https://img.shields.io/badge/PCB%20Copper-2%20oz%20Required-b87333?style=flat-square)](#pcb-fabrication)
@@ -12,7 +12,7 @@
 </div>
 
 <p align="center">
-  <img src="docs/5.png" alt="PCB Layout — Top and Bottom Copper" width="48%" />
+  <img src="docs/5.png" alt="PCB Layout (Top and Bottom Copper)" width="48%" />
   <img src="docs/4.png" alt="3D Render of Breadboard-PSU" width="48%" />
 </p>
 <p align="center">
@@ -28,9 +28,9 @@
 
 ## Overview
 
-**Breadboard-PSU** is a compact, USB-C Power Delivery (PD) powered dual-rail power supply designed to mount directly onto standard solderless breadboards—just like classic breadboard PSU modules—while adding selectable high-voltage PD rails, independent rail clamping, and screw terminal outputs.
+**Breadboard-PSU** is a compact, USB-C Power Delivery (PD) powered dual-rail power supply designed to mount directly onto standard solderless breadboards, just like classic breadboard PSU modules, while adding selectable high-voltage PD rails, independent rail clamping, and screw terminal outputs.
 
-At its core, a **CH224K** USB PD sink controller paired with an **ATtiny214** microcontroller negotiates **5 V, 9 V, 12 V, 15 V, or 20 V** from any compliant USB-C PD wall charger. A dedicated **MP1584EN** buck converter provides an independent **Clamp Mode** (**3.3 V** or **5 V**), allowing you to lock one breadboard rail at a safe logic voltage while stepping the other rail across the full 5 V–20 V PD range.
+At its core, a **CH224K** USB PD sink controller paired with an **ATtiny214** microcontroller negotiates **5 V, 9 V, 12 V, 15 V, or 20 V** from any compliant USB-C PD wall charger. A dedicated **MP1584EN** buck converter provides an independent **Clamp Mode** (**3.3 V** or **5 V**), allowing you to lock one breadboard rail at a safe logic voltage while stepping the other rail across the full 5 V to 20 V PD range.
 
 ---
 
@@ -39,7 +39,7 @@ At its core, a **CH224K** USB PD sink controller paired with an **ATtiny214** mi
 - **USB-C PD Multi-Voltage Output:** Supplies **3.3 V, 5 V, 9 V, 12 V, 15 V, and 20 V** at up to **3 A max**.
 - **Independent Dual Rails:** Two independent power rails matching standard left/right breadboard power buses.
 - **Per-Rail Clamp Mode (`CLAMP` / `VAR`):** Hold either rail at a regulated **3.3 V** or **5 V** via the onboard MP1584EN buck converter while the other rail tracks the selected USB-C PD voltage.
-- **One-Button PD Stepping:** Tactile `SELECT` push button (`KEY1`) cycles through PD voltages (`5 V → 9 V → 12 V → 15 V → 20 V`) with dedicated indicator LEDs.
+- **Double-Click PD Voltage Stepping:** Tactile `SELECT` push button (`KEY1`) requires a **double-click** to cycle through PD voltages (`5 V → 9 V → 12 V → 15 V → 20 V`), helping prevent accidental voltage changes from unintended single taps, with dedicated indicator LEDs.
 - **Dual Output Interfaces:** Underside 2×4 pin headers (`J1`, `J2`) plug directly into breadboard power rails, paired with 5.0 mm screw terminals (`P1`, `P2`) on each side for wired or higher-current loads.
 - **In-Circuit UPDI Programming:** Exposed test pads (`VDD`, `UPDI`, `TX`, `RX`, `GND`) with an onboard 1 kΩ SerialUPDI resistor for easy programming after assembly.
 - **Over-Current Protection:** Resettable 24 V / 4 A PTC fuse (`F1`) on the variable PD power path.
@@ -58,7 +58,7 @@ At its core, a **CH224K** USB PD sink controller paired with an **ATtiny214** mi
 | **Microcontroller** | Microchip **ATtiny214-SSNR** (`U3`), programmed via **UPDI** |
 | **Clamp Buck Converter** | MPS **MP1584EN** (`U4`), jumper-selectable **3.3 V** or **5 V** |
 | **Logic Supply LDO** | TI **TPS7B6933QDCYRQ1** (`U2`, 3.3 V high-voltage LDO) |
-| **Protection** | 24 V / 4 A resettable PTC fuse (`F1`), bootstrap OVP IC (`U5` — P14C1S) |
+| **Protection** | 24 V / 4 A resettable PTC fuse (`F1`), bootstrap OVP IC (`U5`, P14C1S) |
 | **Output Rails** | 2 independent rails (2×4 2.54 mm breadboard headers + 2-pin 5.0 mm screw terminals) |
 | **PCB Dimensions** | ~62.1 mm × 59.8 mm, 2-layer FR4 (1.6 mm) |
 | **Copper Weight** | **2 oz (70 µm) mandatory** |
@@ -69,16 +69,16 @@ At its core, a **CH224K** USB PD sink controller paired with an **ATtiny214** mi
 
 ### 1. USB-C PD Sink & Voltage Control (`CH224K` + `ATtiny214`)
 - **CH224K (`U1`)** handles USB Power Delivery negotiation over the CC1/CC2 lines and supports digital voltage selection via its `CFG1`, `CFG2`, and `CFG3` pins.
-- **ATtiny214 (`U3`)** reads debounced presses from the tactile `SELECT` button (`KEY1`) and drives the CH224K configuration pins to request **5 V, 9 V, 12 V, 15 V, or 20 V** in sequence, illuminating the matching blue 0603 LED (`5V`, `9V`, `12V`, `15V`, `20V`).
-- **TPS7B6933 (`U2`)** regulates `VBUS` directly down to a clean **3.3 V** rail (`VDD`) to power the ATtiny214, CH224K, and status LEDs across the full 5 V–20 V input range.
+- **ATtiny214 (`U3`)** monitors the tactile `SELECT` button (`KEY1`) for a **double-click** (added as a safety guard against accidental single clicks) and drives the CH224K configuration pins to request **5 V, 9 V, 12 V, 15 V, or 20 V** in sequence, illuminating the matching blue 0603 LED (`5V`, `9V`, `12V`, `15V`, `20V`).
+- **TPS7B6933 (`U2`)** regulates `VBUS` directly down to a clean **3.3 V** rail (`VDD`) to power the ATtiny214, CH224K, and status LEDs across the full 5 V to 20 V input range.
 
 ### 2. Clamp Mode Buck Converter (`MP1584EN`)
 - **MP1584EN (`U4`)** steps down the incoming PD `VBUS` to a fixed **3.3 V** or **5 V** clamp rail (`SW_F`).
 - The **2×2 `CLAMP` jumper (`J5`)** selects the feedback resistor ratio:
   - **`3.3V` position:** Leaves `R19` (60.4 kΩ) disconnected, setting the feedback divider (`R11` = 127 kΩ, `R13` = 40.2 kΩ) to **~3.3 V**.
   - **`5V` position:** Places `R19` (60.4 kΩ) in parallel with `R13`, raising the regulated output to **~5.0 V**.
-- **Low-Headroom Bootstrap Assist (`U5` — `P14C1S`):** When regulating 3.3 V from a 5 V PD input (high duty cycle / low headroom), the `P14C1S` over-voltage protection IC feeds `VBUS` to the buck bootstrap diode (`D2`) for stable charging and disconnects above ~6 V so the MP1584EN `BST` pin is never over-volted.
-- **Power-Good Gating (`Q1` — `2SC1623`):** Inverts the CH224K active-low `PG` output to drive the MP1584EN `EN` pin, keeping the buck converter cleanly gated to valid PD power.
+- **Low-Headroom Bootstrap Assist (`U5`, `P14C1S`):** When regulating 3.3 V from a 5 V PD input (high duty cycle / low headroom), the `P14C1S` over-voltage protection IC feeds `VBUS` to the buck bootstrap diode (`D2`) for stable charging and disconnects above ~6 V so the MP1584EN `BST` pin is never over-volted.
+- **Power-Good Gating (`Q1`, `2SC1623`):** Inverts the CH224K active-low `PG` output to drive the MP1584EN `EN` pin, keeping the buck converter cleanly gated to valid PD power.
 
 ### 3. Dual-Rail Mode Switching (`SW1`, `SW2`)
 Each of the two output rails has a dedicated SPDT slide switch (`SS-12D10L5`) labeled **`CLAMP`** and **`VAR`**:
@@ -86,9 +86,9 @@ Each of the two output rails has a dedicated SPDT slide switch (`SS-12D10L5`) la
 | Switch Position | Rail Power Source | Available Voltages |
 | :---: | :--- | :--- |
 | **`CLAMP`** | MP1584EN buck converter (`SW_F`) | **3.3 V** or **5 V** (set via `CLAMP` jumper `J5`) |
-| **`VAR`** | Fused USB-C PD `VBUS` (`VBUS_FU`) | **5 V, 9 V, 12 V, 15 V, or 20 V** (cycled via `SELECT`) |
+| **`VAR`** | Fused USB-C PD `VBUS` (`VBUS_FU`) | **5 V, 9 V, 12 V, 15 V, or 20 V** (cycled via `SELECT` double-click) |
 
-This lets you run, for example, **3.3 V or 5 V** on one breadboard rail for a microcontroller while simultaneously driving **9 V, 12 V, 15 V, or 20 V** on the opposite rail for motors, op-amps, or power stages—or set both rails to `CLAMP` or both to `VAR`.
+This lets you run, for example, **3.3 V or 5 V** on one breadboard rail for a microcontroller while simultaneously driving **9 V, 12 V, 15 V, or 20 V** on the opposite rail for motors, op-amps, or power stages, or set both rails to `CLAMP` or both to `VAR`.
 
 ---
 
@@ -99,11 +99,11 @@ This lets you run, for example, **3.3 V or 5 V** on one breadboard rail for a mi
 3. **Configure Each Rail:** Slide each rail's switch (`SW1` / `SW2`) to:
    - **`CLAMP`** to lock that rail to the selected 3.3 V / 5 V clamp voltage, or
    - **`VAR`** to power that rail from the variable PD voltage.
-4. **Select PD Voltage:** Press the **`SELECT`** tactile button (`KEY1`) to step the variable PD rail through **5 V → 9 V → 12 V → 15 V → 20 V**. The corresponding LED indicates the active PD profile.
+4. **Select PD Voltage:** **Double-click** the **`SELECT`** tactile button (`KEY1`) to step the variable PD rail through **5 V → 9 V → 12 V → 15 V → 20 V**. Double-click input is required for safety so accidental single clicks will not jump the rail voltage. The corresponding LED indicates the active PD profile.
 5. **Mount or Wire Loads:** Plug the bottom headers (`J1`, `J2`) directly onto a standard breadboard's dual power rails, or connect off-board loads to the 5.0 mm screw terminals (`P1`, `P2`). Pay close attention to the `+` / `-` silkscreen polarity markings.
 
 > [!NOTE]
-> Because `CLAMP` mode uses a step-down (buck) regulator fed from `VBUS`, selecting **5 V** clamp requires a higher input voltage (e.g., 9 V–20 V) for full regulation headroom; at 5 V PD input, expect slight dropout if using the 5 V clamp setting.
+> Because `CLAMP` mode uses a step-down (buck) regulator fed from `VBUS`, selecting **5 V** clamp requires a higher input voltage (e.g., 9 V to 20 V) for full regulation headroom; at 5 V PD input, expect slight dropout if using the 5 V clamp setting.
 
 ---
 
@@ -120,7 +120,7 @@ The onboard **ATtiny214** (`U3`) is programmed in-circuit over **UPDI** using th
 | `GND` | Ground reference |
 
 - **Dedicated UPDI Programmer:** Connect `VDD`, `UPDI`, and `GND`.
-- **USB-to-TTL SerialUPDI Adapter (3.3 V logic):** Connect `TX`, `RX`, `VDD`, and `GND` directly—the required 1 kΩ series resistor (`R10`) is already integrated on the PCB.
+- **USB-to-TTL SerialUPDI Adapter (3.3 V logic):** Connect `TX`, `RX`, `VDD`, and `GND` directly, as the required 1 kΩ series resistor (`R10`) is already integrated on the PCB.
 
 > Firmware source files will be published in [`software/`](software/) once bench testing and validation are complete.
 
@@ -259,4 +259,4 @@ Breadboard-PSU/
 
 ## License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for full details.
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for full details.
