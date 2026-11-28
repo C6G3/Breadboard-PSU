@@ -2,7 +2,7 @@
 
 # Breadboard-PSU
 
-**Dual-Rail USB-C PD Breadboard Power Supply (3.3 V to 20 V, up to 3 A)**
+**Dual-Rail USB-C PD Breadboard Power Supply (3.3 V to 20 V, up to 3 A total)**
 
 [![Status](https://img.shields.io/badge/Status-Under%20Development%20%26%20Testing-orange?style=flat-square)](#)
 [![Copper Weight](https://img.shields.io/badge/PCB%20Copper-2%20oz%20Required-b87333?style=flat-square)](#pcb-fabrication)
@@ -36,7 +36,7 @@ At its core, a **CH224K** USB PD sink controller paired with an **ATtiny214** mi
 
 ## Key Features
 
-- **USB-C PD Multi-Voltage Output:** Supplies **3.3 V, 5 V, 9 V, 12 V, 15 V, and 20 V** at up to **3 A max**.
+- **USB-C PD Multi-Voltage Output:** Supplies **3.3 V, 5 V, 9 V, 12 V, 15 V, and 20 V** from a **3 A max total input** shared across both rails (not 3 A per rail).
 - **Independent Dual Rails:** Two independent power rails matching standard left/right breadboard power buses.
 - **Per-Rail Clamp Mode (`CLAMP` / `VAR`):** Hold either rail at a regulated **3.3 V** or **5 V** via the onboard MP1584EN buck converter while the other rail tracks the selected USB-C PD voltage.
 - **Double-Click PD Voltage Stepping:** Tactile `SELECT` push button (`KEY1`) requires a **double-click** to cycle through PD voltages (`5 V → 9 V → 12 V → 15 V → 20 V`), helping prevent accidental voltage changes from unintended single taps, with dedicated indicator LEDs.
@@ -53,7 +53,7 @@ At its core, a **CH224K** USB PD sink controller paired with an **ATtiny214** mi
 | **Input Interface** | USB Type-C (USB PD Sink) |
 | **Cable Requirement** | Proper **USB-C E-rated / E-marked PD cable** required (rated ≥ 20 V / 3 A) |
 | **Output Voltages** | **3.3 V** (clamp), **5 V**, **9 V**, **12 V**, **15 V**, **20 V** |
-| **Max Output Current** | **3 A** |
+| **Max Current** | **3 A total input** (shared across both rails, not 3 A per rail) |
 | **PD Sink Controller** | WCH **CH224K** (`U1`) |
 | **Microcontroller** | Microchip **ATtiny214-SSNR** (`U3`), programmed via **UPDI** |
 | **Clamp Buck Converter** | MPS **MP1584EN** (`U4`), jumper-selectable **3.3 V** or **5 V** |
@@ -131,7 +131,7 @@ The onboard **ATtiny214** (`U3`) is programmed in-circuit over **UPDI** using th
 > [!IMPORTANT]
 > **2 oz Copper Required**
 >
-> This PCB **must be fabricated with 2 oz (70 µm) outer copper weight** to safely carry up to 3 A per rail and manage thermal dissipation across the power planes and buck stage. Make sure to explicitly select **2 oz copper** at your PCB manufacturer (do not rely on the default 1 oz stackup value in the generated `.gbrjob` file).
+> This PCB **must be fabricated with 2 oz (70 µm) outer copper weight** to safely handle the **3 A total input** shared across both rails and manage thermal dissipation across the power planes and buck stage. Make sure to explicitly select **2 oz copper** at your PCB manufacturer (do not rely on the default 1 oz stackup value in the generated `.gbrjob` file).
 
 Production Gerbers and drill files are located in [`hardware/`](hardware/).
 
